@@ -17,9 +17,9 @@ public class HomePage {
     private By questionsList = By.cssSelector(".Home_FAQ__3uVm4>div>div>div>div");
     // Селектор списка ответов
     private By answersList = By.cssSelector(".accordion__panel p");
-    // -- Локатор, который ищет изображения логотипа самоката
+    // Селектор логотипа самоката
     private By logoScooter = By.cssSelector(".Header_LogoScooter__3lsAR");
-    // -- Локатор, который ищет логотип яндекса
+    // Селектор логотипа яндекса
     private By logoYandex = By.cssSelector(".Header_LogoYandex__3TSOI");
 
     public HomePage(WebDriver driver) {
@@ -43,12 +43,6 @@ public class HomePage {
         driver.switchTo().window(newTab);
         wait.until(ExpectedConditions.urlContains("ya"));
         return driver.getCurrentUrl();
-//        driver.findElement(logoYandex).click();
-//        String newTab = driver.getWindowHandles().stream().skip(1).findFirst().orElseThrow();
-//        driver.switchTo().window(newTab);
-//        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-//        wait.until(ExpectedConditions.urlContains("yandex"));
-//        return driver.getCurrentUrl();
     }
 
     public void scrollToElement(WebElement element){
